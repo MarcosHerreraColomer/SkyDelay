@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: skydelay
+  datasource:
+    url: jdbc:mysql://localhost:3307/skydelay?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: skydelay
+    password: skydelay
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+skydelay:
+  admin-key: change-me-please
+  prediction-cache-minutes: 30
+  cors:
+    allowed-origins:
+      - http://localhost:4200
+  seed:
+    enabled: true                  # genera datos sintéticos en la primera ejecución
+    flights: 5000
+
+  # ── APIs externas ──────────────────────────────────────────────────────────
+  external-apis:
+    aviation-stack:
+      # Obtén tu API key gratuita en https://aviationstack.com/signup/free
+      # El plan gratuito usa HTTP (no HTTPS). Para HTTPS necesitas plan de pago.
+      access-key: "9ecd9c84fd8a28673370040aa4eed461"
+      base-url: "http://api.aviationstack.com/v1"
+      limit: 100
+
+    metar:
+      # API pública de aviationweather.gov — no requiere key
+      base-url: "https://aviationweather.gov/api/data"
+      hours-back: 2
+
+logging:
+  level:
+    com.skydelay: INFO
+    org.hibernate.SQL: WARN
+    # Descomenta para ver las llamadas HTTP a APIs externas:
+    # org.springframework.web.reactive.function.client: DEBUG
